@@ -4,10 +4,12 @@
  */
 
 /dts-v1/;
+#include <lenovo-region.h>
 
 #include "tuna7.dtsi"
 / {
 	model = "Qualcomm Technologies, Inc. Tuna 7 SoC";
 	compatible = "qcom,tuna";
+	region,country = LENOVO_REGION;
 	qcom,board-id = <0 0>;
 };

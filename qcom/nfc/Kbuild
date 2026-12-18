@@ -1,3 +1,6 @@
+ifneq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
+dtbo-y += st/tuna-nfc.dtbo
+else
 ifeq ($(CONFIG_ARCH_SUN),y)
 dtbo-y += nxp/sun-nfc.dtbo \
           nxp/sun-nfc-cdp.dtbo \
@@ -33,6 +36,8 @@ dtbo-y += nxp/ravelin-nfc.dtbo
 dtbo-y += nxp/montague-hsp-idp-nfc.dtbo
 endif
 
+
+endif
 
 always-y        := $(dtb-y) $(dtbo-y)
 subdir-y        := $(dts-dirs)

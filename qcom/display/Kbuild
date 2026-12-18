@@ -1,3 +1,4 @@
+ifeq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_SUN) += display/sun-sde.dtbo \
 		display/sun-sde-display-cdp-overlay.dtbo \
@@ -71,3 +72,14 @@ endif
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)
 clean-files    := *.dtb *.dtbo
+else
+# Lenovo malbec/malbecc: only Tuna display base overlay and Tuna QRD board overlay
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_TUNA) += display/tuna-sde.dtbo \
+		display/tuna-sde-display-qrd-overlay.dtbo
+endif
+
+always-y    := $(dtb-y) $(dtbo-y)
+subdir-y    := $(dts-dirs)
+clean-files    := *.dtb *.dtbo
+endif

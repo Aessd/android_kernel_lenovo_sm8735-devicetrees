@@ -1,3 +1,4 @@
+ifeq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
 dtbo-$(CONFIG_ARCH_SUN)   := sun-camera.dtbo
 dtbo-$(CONFIG_ARCH_SUN)   += sun-camera-sensor-mtp.dtbo \
 				sun-camera-sensor-rumi.dtbo \
@@ -17,3 +18,7 @@ dtbo-$(CONFIG_ARCH_KERA)  += kera-camera-sensor-mtp.dtbo \
 				kera-camera-sensor-qrd.dtbo \
 				kera-camera-sensor-rcm.dtbo \
 				kera-camera-sensor-idp.dtbo
+else
+# Lenovo malbec/malbecc: only Tuna camera base overlay and Tuna QRD sensor overlay
+dtbo-$(CONFIG_ARCH_TUNA) += tuna-camera.dtbo tuna-camera-sensor-qrd.dtbo
+endif

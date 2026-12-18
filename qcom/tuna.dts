@@ -3,10 +3,12 @@
  * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 /dts-v1/;
+#include <lenovo-region.h>
 #include "tuna.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Tuna SoC";
 	compatible = "qcom,tuna";
+	region,country = LENOVO_REGION;
 	qcom,board-id = <0 0>;
 };

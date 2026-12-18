@@ -1,5 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0
 
+# Lenovo regional base DTB selection (CONFIG_ARCH_MALBEC/MALBECC passed by BoardConfig TARGET_KERNEL_ADDITIONAL_FLAGS).
+ifeq ($(CONFIG_ARCH_MALBECC),y)
+DTC_INCLUDE += $(srctree)/$(src)/lenovo-region/malbecc
+else
+DTC_INCLUDE += $(srctree)/$(src)/lenovo-region/malbec
+endif
+
 # add-overlay defines the target with following naming convention:
 # <base>-<board>-dtbs = base.dtb board.dtbo
 #
@@ -7,6 +14,8 @@
 # dtb-y += <base>-<board>.dtb
 
 add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o)-dtbs = $b $o) $(basename $b)-$(basename $o).dtb))
+
+ifeq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
 
 # sun-dtb-y is list of DTBs to install when doing non-overlay build
 # sun-overlays-dtb-y is list of DTBs and DTBOs to install when doing overlay-supported build
@@ -430,6 +439,13 @@ parrot_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) +=  ravelin-vm-rumi.dtb \
 dtb-y += $(parrot_tuivm-dtb-y)
 
 endif
+endif
+
+else
+# Lenovo malbec (TB390FU) / malbecc (TB376FC): build only Tuna base DTBs and the QRD board overlay.
+# Component overlays are selected in their component Kbuilds and merged by merge_dtbs.py.
+dtb-y += tuna.dtb tuna7.dtb tunap.dtb
+dtb-y += tuna-qrd-overlay.dtbo
 endif
 
 always-y        := $(dtb-y)

@@ -1,3 +1,6 @@
+ifneq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
+dtbo-y += gpu/tuna-gpu.dtbo
+else
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 dtbo-y += gpu/pineapple-gpu.dtbo \
 		gpu/pineapple-v2-gpu.dtbo
@@ -20,6 +23,8 @@ endif
 
 ifeq ($(CONFIG_ARCH_SM6150), y)
 dtbo-y += gpu/sm6150-gpu.dtbo
+endif
+
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)

@@ -1,3 +1,6 @@
+ifneq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
+dtbo-y += tuna-vidc.dtbo
+else
 
 ifeq ($(CONFIG_ARCH_WAIPIO), y)
 dtbo-y += waipio-vidc.dtbo
@@ -24,6 +27,8 @@ endif
 
 ifeq ($(CONFIG_ARCH_KERA), y)
 dtbo-y += kera-vidc.dtbo
+endif
+
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)

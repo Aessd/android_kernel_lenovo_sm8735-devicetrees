@@ -16,6 +16,7 @@ dtbo-y += pineapple-audio.dtbo \
 endif
 
 ifeq ($(CONFIG_ARCH_SUN), y)
+ifeq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
 dtbo-y += sun-audio.dtbo \
                 sun-audio-cdp.dtbo \
                 sun-audio-cdp-nfc.dtbo \
@@ -44,10 +45,14 @@ dtbo-y += sun-audio.dtbo \
                 tuna-audio-mtp-qmp1000.dtbo \
                 tuna-audio-qrd.dtbo \
                 tuna-audio-rcm.dtbo
+else
+dtbo-y += tuna-audio.dtbo tuna-audio-qrd.dtbo
+endif
 endif
 
 
 ifeq ($(CONFIG_ARCH_KERA), y)
+ifeq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
 dtbo-y += kera-audio.dtbo \
                 kera-audio-atp.dtbo \
                 kera-audio-cdp.dtbo \
@@ -59,6 +64,7 @@ dtbo-y += kera-audio.dtbo \
                 kera-audio-rcm-orne.dtbo \
                 kera-audio-idp.dtbo
 
+endif
 endif
 
  always-y    := $(dtb-y) $(dtbo-y)

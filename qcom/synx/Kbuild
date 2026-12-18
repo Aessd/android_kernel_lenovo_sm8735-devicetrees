@@ -1,7 +1,13 @@
 DTC_INCLUDE += $(srctree)/../sm8750-modules/qcom/opensource/synx-kernel
 
+ifneq ($(CONFIG_ARCH_MALBEC)$(CONFIG_ARCH_MALBECC),)
+ifeq ($(CONFIG_ARCH_TUNA), y)
+dtbo-y += synx/tuna-synx.dtbo
+endif
+else
 ifeq ($(CONFIG_ARCH_SUN), y)
 include $(srctree)/$(src)/config/sun.mk
+endif
 endif
 
 always-y	:= $(dtbo-y) $(dtb-y)

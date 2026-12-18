@@ -4,10 +4,12 @@
  */
 
 /dts-v1/;
+#include <lenovo-region.h>
 
 #include "tunap.dtsi"
 / {
 	model = "Qualcomm Technologies, Inc. TunaP SoC";
 	compatible = "qcom,tunap";
+	region,country = LENOVO_REGION;
 	qcom,board-id = <0 0>;
 };
