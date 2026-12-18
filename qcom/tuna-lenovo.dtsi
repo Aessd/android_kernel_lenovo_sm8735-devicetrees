@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) Lenovo-specific TunaP/QRD integration aggregator
+ * Reverse-engineered from stock TB376FC DTBO overlay #145 (Tuna QRD).
+ */
+
+/*
+ * Aggregator for the Lenovo malbec (TB376FC) subsystem DTSI files.
+ * Include this file in a Lenovo Tuna QRD combined overlay/source build (along
+ * with the corresponding QCOM Tuna base, display, camera and audio sources).
+ */
+
+#include "tuna-lenovo-display.dtsi"
+#include "tuna-lenovo-touch.dtsi"
+#include "tuna-lenovo-sensors.dtsi"
+#include "tuna-lenovo-keyboard.dtsi"
+#include "tuna-lenovo-battery.dtsi"
+#include "tuna-lenovo-thermal.dtsi"
+#include "tuna-lenovo-camera.dtsi"
+#include "tuna-lenovo-audio.dtsi"

@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) Lenovo-specific hall sensor / Lenovo system temperature
+ * Reverse-engineered from stock TB376FC DTBO overlay #145 (Tuna QRD).
+ */
+
+&soc {
+	sys_temp_support {
+		lenovo,sensor-listener-names = "quiet-therm", "ap-therm", "lcm-therm", "batt-therm", "wifi-therm", "charger-therm", "cp-therm";
+		lenovo,temperature-names = "front_temp", "back_temp", "user_temp", "user_front_temp", "user_back_temp";
+		compatible = "lenovo,sys-temp";
+	};
+	hall_sensor: hall_sensor@0 {
+		hall,pogo-gpios = <&tlmm 0xa7 0x0>;
+		hall,pen3-gpios = <&tlmm 0x81 0x0>;
+		hall,pen2-gpios = <&tlmm 0x4e 0x0>;
+		hall,pen1-gpios = <&tlmm 0x9d 0x0>;
+		status = "okay";
+		compatible = "tinno,hall_sensor";
+	};
+};

@@ -3785,3 +3785,5 @@
 };
 
 #include "tuna-thermal-overlay.dtsi"
+
+#include "tuna-lenovo-base.dtsi"

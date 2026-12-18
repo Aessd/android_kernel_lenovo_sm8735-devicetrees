@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) Lenovo-specific audio (AW882xx smart amps, TDM, speaker ID)
+ * Reverse-engineered from stock TB376FC DTBO overlay #145 (Tuna QRD).
+ */
+
+/*
+ * Integration notes:
+ * - Designed to be included with the QCOM Tuna audio overlay sources
+ *   (spf_core_platform/lpass-cdc live there).
+ * - Step 3 must reconcile source audio properties that stock Lenovo does not
+ *   have: qcom,cdc-dmic01-gpios / qcom,cdc-dmic23-gpios,
+ *   qcom,msm-mbhc-hs-mic-max-threshold-mv, and the source &swr_haptics
+ *   swr-slave-supply/status = "okay" override in tuna-audio-qrd.dtsi.
+ */
+
+&spf_core_platform {
+	cdc_quin_tdm_gpios: quin_tdm_pinctrl {
+		status = "okay";
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&lpi_tdm1_sck_active &lpi_tdm1_ws_active &lpi_tdm1_sd0_active &lpi_tdm1_sd1_active>;
+		pinctrl-1 = <&lpi_tdm1_sck_sleep &lpi_tdm1_ws_sleep &lpi_tdm1_sd0_sleep &lpi_tdm1_sd1_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0x90 0x93>;
+		#gpio-cells = <0x0>;
+	};
+};
+
+&tuna_snd {
+	/delete-property/ qcom,cdc-dmic01-gpios;
+	/delete-property/ qcom,cdc-dmic23-gpios;
+	/delete-property/ qcom,msm-mbhc-hs-mic-max-threshold-mv;
+	qcom,model = "tuna-qrd-snd-card";
+	swr-haptics-unsupported;
+	qcom,msm-mi2s-master = <0x1 0x1 0x1 0x1 0x1 0x1 0x1>;
+	qcom,mi2s-tdm-is-hw-vote-needed = <0x1 0x0 0x1 0x0 0x0 0x1 0x0>;
+	qcom,tdm-max-slots = <0x4>;
+	qcom,mi2s-audio-intf = <0x0>;
+	qcom,tdm-audio-intf = <0x1>;
+	qcom,tdm-clk-attribute = <0x1 0x1 0x1 0x1 0x1 0x1 0x1>;
+	qcom,mi2s-clk-attribute = <0x1 0x1 0x1 0x1 0x1 0x1 0x1>;
+	qcom,audio-core-list = <0x0 0x1>;
+	qcom,audio-routing = "AMIC1", "Analog Mic1", "AMIC1", "MIC BIAS1", "AMIC2", "Analog Mic2", "AMIC2", "MIC BIAS2", "AMIC3", "Analog Mic3", "AMIC3", "MIC BIAS3", "AMIC4", "Analog Mic4", "AMIC4", "MIC BIAS4", "VA AMIC1", "Analog Mic1", "VA AMIC1", "VA MIC BIAS1", "VA AMIC2", "Analog Mic2", "VA AMIC2", "VA MIC BIAS2", "VA AMIC3", "Analog Mic3", "VA AMIC3", "VA MIC BIAS3", "VA AMIC4", "Analog Mic4", "VA AMIC4", "VA MIC BIAS4", "IN1_HPHL", "HPHL_OUT", "IN2_HPHR", "HPHR_OUT", "RX_TX DEC0_INP", "TX DEC0 MUX", "RX_TX DEC1_INP", "TX DEC1 MUX", "RX_TX DEC2_INP", "TX DEC2 MUX", "RX_TX DEC3_INP", "TX DEC3 MUX", "TX SWR_INPUT", "WCD_TX_OUTPUT", "VA SWR_INPUT", "VA_SWR_CLK", "VA SWR_INPUT", "WCD_TX_OUTPUT", "VA_AIF1 CAP", "VA_SWR_CLK", "VA_AIF2 CAP", "VA_SWR_CLK", "VA_AIF3 CAP", "VA_SWR_CLK";
+	qcom,quin-mi2s-gpios = <&cdc_quin_tdm_gpios>;
+	asoc-codec = <&stub_codec &lpass_cdc &wcd939x_codec>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc", "wcd939x_codec";
+	wcd939x-i2c-handle = <&wcd_usbss>;
+	qcom,msm-mbhc-usbc-audio-supported = <0x1>;
+	qcom,msm-mbhc-hphl-swh = <0x0>;
+	qcom,msm-mbhc-gnd-swh = <0x0>;
+	qcom,wsa-max-devs = <0x0>;
+	qcom,msm_audio_ssr_devs = <&audio_gpr &lpi_tlmm &lpass_cdc &lpass_bt_swr>;
+	qcom,wcd-disable-legacy-surge;
+	clocks = <&lpass_audio_hw_vote 0x0>;
+	clock-names = "lpass_audio_hw_vote";
+	qcom,afe-rxtx-lb = <0x0>;
+	qcom,ext-disp-audio-rx = <0x1>;
+	qcom,wcn-bt = <0x1>;
+	compatible = "qcom,sun-asoc-snd";
+};
+
+&lpass_cdc {
+	qcom,num-macros = <3>;
+};
+
+&swr_haptics {
+	/delete-property/ swr-slave-supply;
+	status = "disabled";
+};
+
+&wsa_macro {
+	status = "disabled";
+};
+
+&wsa884x_0220 {
+	status = "disabled";
+};
+
+&wsa884x_0221 {
+	status = "disabled";
+};
+
+&cdc_quin_mi2s_gpios {
+	status = "okay";
+};
+
+&wcd939x_codec {
+	qcom,cdc-micbias1-mv = <2800>;
+	qcom,cdc-micbias2-mv = <2800>;
+	qcom,cdc-micbias3-mv = <2800>;
+};
+
+&qupv3_se5_i2c {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	aw882xx_smartpa@34 {
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x34>;
+		reset-gpio = <&tlmm 0x26 0x0>;
+		pinctrl-names = "hc_yc_speaker_id_sleep", "hc_yc_speaker_id_active";
+		pinctrl-0 = <&hc_yc_speaker_id_sleep>;
+		pinctrl-1 = <&hc_yc_speaker_id_active>;
+		speakerid-gpio = <&tlmm 0xab 0x0>;
+		sound-channel = <0x0>;
+		sync-load = <0x1>;
+		aw-re-min = <0xfa0>;
+		aw-re-max = <0x7530>;
+		monitor-mode = "hal_monitor";
+		status = "okay";
+	};
+	aw882xx_smartpa@35 {
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x35>;
+		reset-gpio = <&tlmm 0xaf 0x0>;
+		sound-channel = <0x2>;
+		sync-load = <0x1>;
+		aw-re-min = <0xfa0>;
+		aw-re-max = <0x7530>;
+		monitor-mode = "hal_monitor";
+		status = "okay";
+	};
+	aw882xx_smartpa@36 {
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x36>;
+		reset-gpio = <&tlmm 0x80 0x0>;
+		sound-channel = <0x1>;
+		sync-load = <0x1>;
+		aw-re-min = <0xfa0>;
+		aw-re-max = <0x7530>;
+		monitor-mode = "hal_monitor";
+		status = "okay";
+	};
+	aw882xx_smartpa@37 {
+		compatible = "awinic,aw882xx_smartpa";
+		reg = <0x37>;
+		reset-gpio = <&tlmm 0xf 0x0>;
+		sound-channel = <0x3>;
+		sync-load = <0x1>;
+		aw-re-min = <0xfa0>;
+		aw-re-max = <0x7530>;
+		monitor-mode = "hal_monitor";
+		status = "okay";
+	};
+};

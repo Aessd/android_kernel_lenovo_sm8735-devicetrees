@@ -7,8 +7,12 @@
 /plugin/;
 
 #include "tuna-qrd.dtsi"
-#include "tuna-pmih010x.dtsi"
-#include "pmd802x.dtsi"
+#include "tuna-pm7550ba-pmd802x.dtsi"
+#include "tuna-lenovo-touch.dtsi"
+#include "tuna-lenovo-sensors.dtsi"
+#include "tuna-lenovo-keyboard.dtsi"
+#include "tuna-lenovo-battery.dtsi"
+#include "tuna-lenovo-thermal.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Tuna QRD";

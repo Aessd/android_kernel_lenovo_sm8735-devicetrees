@@ -13,7 +13,8 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 
-#include "tuna-camera-sensor-mtp.dtsi"
+/* Lenovo malbec dual-camera configuration */
+#include "../tuna-lenovo-camera.dtsi"
 / {
 	model = "Qualcomm Technologies, Inc. Tuna QRD";
 	compatible = "qcom,tuna-qrd", "qcom,tuna", "qcom,qrd", "qcom,rcm", "qcom,tuna-rcm";

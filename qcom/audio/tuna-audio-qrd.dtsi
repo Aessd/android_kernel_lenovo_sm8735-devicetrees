@@ -145,4 +145,5 @@
 	qcom,msm-mbhc-hs-mic-max-threshold-mv = <1670>;
 };
 
-
+/* Lenovo audio (AW882xx, TDM, speaker ID) */
+#include "../tuna-lenovo-audio.dtsi"

@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) Lenovo-specific Lenovo keyboard / pogo UART
+ * Reverse-engineered from stock TB376FC DTBO overlay #145 (Tuna QRD).
+ */
+
+/*
+ * Integration notes:
+ * - The GENI QUP UART node and pinctrl live in tuna-lenovo-base.dtsi; enable
+ *   it here like the stock overlay fragment.
+ * - panel references are resolved by tuna-lenovo-display.dtsi in the same
+ *   overlay build.
+ */
+
+&qupv3_se15_4uart {
+	status = "ok";
+};
+
+&tlmm {
+	keyboard {
+		wake_int: wakeup {
+			config {
+				bias-pull-up;
+				drive-strength = <0x2>;
+				pins = "gpio76";
+			};
+			mux {
+				function = "gpio";
+				pins = "gpio76";
+			};
+		};
+		keyboard_gpio: keyboard {
+			config {
+				bias-disable;
+				drive-strength = <0x2>;
+				pins = "gpio79";
+			};
+			mux {
+				function = "gpio";
+				pins = "gpio79";
+			};
+		};
+	};
+};
+
+&pmxr2230_gpios {
+	tx_en {
+		tx_en_default: tx_en_default {
+			bias-pull-down;
+			bias-high-impedance;
+			pins = "gpio12";
+		};
+	};
+};
+
+&soc {
+	lenovo_kb {
+		status = "ok";
+		pinctrl-0 = <&keyboard_gpio &wake_int &tx_en_default>;
+		pinctrl-names = "default";
+		pupd-gpios = <&tlmm 0xb4 0x0>;
+		tx-en-gpios = <&pmxr2230_gpios 0xc 0x0>;
+		uart-wake-gpios = <&tlmm 0x4c 0x0>;
+		plug-gpios = <&tlmm 0xa7 0x0>;
+		power-en-gpios = <&tlmm 0x4f 0x0>;
+		uart-rx-gpios = <&tlmm 0x2f 0x0>;
+		uart-tx-gpios = <&tlmm 0x2e 0x0>;
+		compatible = "lenovo,lenovo_keyboard";
+	};
+};

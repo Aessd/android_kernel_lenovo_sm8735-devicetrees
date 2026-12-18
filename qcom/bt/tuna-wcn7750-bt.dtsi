@@ -62,7 +62,7 @@
 		qcom,bt-vdd-aon-supply     = <&S3B>; /* AON LDO */
 		qcom,bt-vdd-rfacmn-supply  = <&S3B>; /* RF 0p8/CMN */
 		qcom,bt-vdd-dig-supply     = <&S3B>; /* BT LDO/BT_CX_MX */
-		qcom,bt-vdd-rfa-0p8-supply = <&L6K>; /* RFA 0p8 / AV91C_VDD */
+		qcom,bt-vdd-rfa-0p8-supply = <&S3B>; /* Lenovo malbec RFA 0p8 */
 		qcom,bt-vdd-rfa1-supply    = <&S1B>; /* RFA 1p7 */
 		qcom,bt-vdd-rfa2-supply    = <&S2B>; /* RFA 1p2 */
 		qcom,bt-vdd-ipa-2p2-supply = <&S1G>; /* WCN_2p2_RFA */

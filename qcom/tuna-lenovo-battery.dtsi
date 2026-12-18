@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) battery, USB/PMIC and board glue tuning.
+ */
+
+&battery_charger {
+	qcom,thermal-mitigation-step = <500000>;
+	qcom,thermal-mitigation = <7000000 6000000 5000000 4000000
+		3000000 2000000 1000000>;
+	qcom,wireless-charging-not-supported;
+};
+
+&pm7550ba_eusb2_repeater {
+	qcom,param-override-seq = <0x0c 0x51 0x07 0x57 0x00 0x54 0x04 0x53 0x00 0x59>;
+};
+
+&wcd_usbss {
+	wcd-usb-sbu-compliance;
+};
+
+&pmxr2230_switch0 {
+	qcom,led-mask = <1>;
+};
+
+&spmi_bus {
+	qcom,pmd802x@4 {
+		status = "disabled";
+	};
+};
+
+&soc {
+	qcom,pmic_glink_log {
+		qcom,charger_ulog_glink {
+			status = "disabled";
+		};
+
+		bm_adsp_ulog {
+			compatible = "qcom,bm-adsp-ulog";
+			categories = <0xffbfffff>;
+			level = <4>;
+			init-log-enabled;
+			disable-dynamic-open-log;
+		};
+	};
+
+};

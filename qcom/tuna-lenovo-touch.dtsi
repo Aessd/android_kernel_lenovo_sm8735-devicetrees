@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo XiaoXin Pad Pro 13 (malbec / TB376FC) Lenovo-specific touch / pen (Novatek NT36536 SPI)
+ * Reverse-engineered from stock TB376FC DTBO overlay #145 (Tuna QRD).
+ */
+
+/*
+ * Integration notes:
+ * - Include alongside Tuna QRD + display sources (panel labels are defined in
+ *   tuna-lenovo-display.dtsi).
+ * - Source tuna-qrd.dtsi and tuna-sde-display-qrd.dtsi contain st_fts@0 for the
+ *   QCOM QRD FTS touch controller. Lenovo uses Novatek only; remove st_fts@0
+ *   from the Lenovo overlay source (an overlay alone cannot delete base nodes).
+ */
+
+&qupv3_se4_spi {
+	status = "ok";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	qcom,touch-active = "novatek,NVT-ts-spi";
+	qcom,la-vm;
+
+	novatek@0 {
+		novatek,pen-support;
+		novatek,spi-cs = <&tlmm 0x13 0x0>;
+		novatek,hall-gpio = <&tlmm 0x87 0x0>;
+		novatek,irq-gpio = <&tlmm 0xb0 0x2008>;
+		novatek,reset-gpio = <&tlmm 0xbd 0x0>;
+		interrupts = <0xb0 0x2008>;
+		interrupt-parent = <&tlmm>;
+		spi-max-frequency = <0x927c00>;
+		status = "ok";
+		reg = <0x0>;
+		compatible = "novatek,NVT-ts-spi";
+	};
+};

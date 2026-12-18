@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Lenovo malbec/malbecc common base DTB additions (stock TB376FC/TB390FU base).
+ */
+
+&aliases {
+	hsuart1 = "/soc/qcom,qupv3_2_geni_se@8c0000/qcom,qup_uart@89c000";
+};
+
+&tlmm {
+	hc_yc_speaker_id {
+		hc_yc_speaker_id_sleep: hc_yc_speaker_id_sleep {
+			mux {
+				pins = "gpio171";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio171";
+				drive-strength = <2>;
+				bias-disable;
+				input-enable;
+			};
+		};
+		hc_yc_speaker_id_active: hc_yc_speaker_id_active {
+			mux {
+				pins = "gpio171";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio171";
+				drive-strength = <16>;
+				bias-disable;
+				output-enable;
+			};
+		};
+	};
+
+	qupv3_se15_spi_pins {
+		qupv3_se15_4uart_pins {
+			qupv3_se15_4uart_tx_active: qupv3_se15_4uart_tx_active {
+				mux {
+					pins = "gpio46";
+					function = "qup2_se7_l2";
+				};
+				config {
+					pins = "gpio46";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+			qupv3_se15_4uart_rx_active: qupv3_se15_4uart_rx_active {
+				mux {
+					pins = "gpio47";
+					function = "qup2_se7_l3";
+				};
+				config {
+					pins = "gpio47";
+					drive-strength = <2>;
+					bias-disable;
+				};
+			};
+		};
+	};
+};
+
+&qupv3_2 {
+	qupv3_se15_4uart: qcom,qup_uart@89c000 {
+		compatible = "qcom,msm-geni-serial-hs";
+		reg = <0x89c000 0x4000>;
+		reg-names = "se_phys";
+		interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH>;
+		clock-names = "se-clk";
+		clocks = <&gcc 0x67>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects = <&clk_virt 0x25 &clk_virt 0x233 &gem_noc 0x2
+				&config_noc 0x215 &aggre2_noc 0x6 &mc_virt 0x200>;
+		pinctrl-names = "default", "active", "sleep", "shutdown";
+		pinctrl-0 = <&qupv3_se15_4uart_tx_active &qupv3_se15_4uart_rx_active>;
+		pinctrl-1 = <&qupv3_se15_4uart_tx_active &qupv3_se15_4uart_rx_active>;
+		pinctrl-2 = <&qupv3_se15_4uart_tx_active &qupv3_se15_4uart_rx_active>;
+		pinctrl-3 = <&qupv3_se15_4uart_tx_active &qupv3_se15_4uart_rx_active>;
+		qcom,auto-suspend-disable;
+		status = "disabled";
+	};
+};
+
+&spmi_bus {
+	qcom,pm8010@c {
+		status = "disabled";
+	};
+	qcom,pm8010@d {
+		status = "disabled";
+	};
+	qcom,pmr735d@a {
+		status = "disabled";
+	};
+};
+
+&mpss_mem {
+	status = "disabled";
+};
